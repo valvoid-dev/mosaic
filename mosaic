@@ -1,0 +1,102 @@
+#!/usr/bin/env php
+<?php
+/*
+ * Mosaic - PHP Template Engine
+ * Copyright © Valvoid
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+use Valvoid\Box\Box;
+use Valvoid\Mosaic\Compiler\Compiler;
+
+try {
+    $options = getopt("h", ["help"]);
+
+    if ($options)
+        switch (array_key_first($options)) {
+            case 'help':
+            case 'h': showHelp(0);
+            default: showHelp();
+        }
+
+    // remove filename
+    array_shift($argv);
+    $argv = array_filter($argv, fn ($argument) =>
+
+        // flag options only for now
+        // drop all with dash
+        $argument[0] !== '-');
+
+    $command = array_shift($argv) ??
+        showHelp();
+
+    $prefixes = require __DIR__ . "/state/prefixes.php";
+    $root = dirname(__FILE__,
+
+        // extract from own relative path
+        substr_count($prefixes["Valvoid\\Mosaic"], '/'));
+
+    spl_autoload_register(function (string $loadable) use ($root, $prefixes)
+    {
+        foreach ($prefixes as $prefix => $path)
+            if (str_starts_with($loadable, $prefix)) {
+                $suffix = substr($loadable, strlen($prefix));
+                $suffix = str_replace('\\', '/', $suffix);
+                $file = "$root$path$suffix.php";
+
+                if (file_exists($file)) {
+                    require $file;
+                    break;
+                }
+            }
+    });
+
+    $compiler = (new Box)->get(Compiler::class);
+
+    switch ($command) {
+        case "cache":
+            $compiler->cache();
+            break;
+
+        case "clear":
+            $compiler->clear();
+            break;
+
+        default: showHelp();
+    }
+
+} catch (Throwable $exception) {
+    echo $exception->getMessage();
+    showHelp();
+}
+
+function showHelp(int $code = 1): void
+{
+    echo "\n\033[4;32musage\033[0m" .
+        "\nmosaic [command]       Workload" .
+        "\nmosaic [option]        Information" .
+
+        "\n\n\033[4;32mcommands\033[0m" .
+        "\ncache                Cache views and configs" .
+        "\nclear                Delete cached views and configs" .
+
+        "\n\n\033[4;32mflag options\033[0m" .
+        "\n-h | --help          Show this information" .
+        "\n\n";
+
+    exit($code);
+}
