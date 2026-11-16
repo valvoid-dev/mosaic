@@ -104,9 +104,9 @@ class Mosaic
     {
         // validate readable filename
         // prevent dir traversal
-        if (str_contains($filename, "."))
+        if (str_contains($filename, "../"))
             throw new Exception(
-                "Template name '$filename' contains dot."
+                "Template name '$filename' contains directory traversal."
             );
 
         // cached templates are compiled .php files called views
