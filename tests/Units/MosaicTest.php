@@ -125,7 +125,7 @@ class MosaicTest extends Wrapper
 
         $this->expectException(Exception::class);
 
-        $mosaic->getView(".");
+        $mosaic->getView("/../whatever");
     }
 
     public function testCachedView(): void

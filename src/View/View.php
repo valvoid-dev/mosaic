@@ -121,9 +121,9 @@ class View
     private function validateTemplateName(string $name): void
     {
         // prevent dir traversal
-        if (str_contains($name, "."))
+        if (str_contains($name, "../"))
             throw new Exception(
-                "Template name '$name' contains dot."
+                "Template name '$name' contains directory traversal."
             );
     }
 

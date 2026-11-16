@@ -541,7 +541,7 @@ class ViewTest extends Wrapper
         $template->fake("getTokens")
             ->return([[
                 "element" => "extends",
-                "arguments" => "#."
+                "arguments" => "/../whatever"
             ]]);
 
         $this->expectException(Exception::class);
@@ -578,7 +578,7 @@ class ViewTest extends Wrapper
         $template->fake("getTokens")
             ->return([[
                 "element" => "include",
-                "arguments" => "#."
+                "arguments" => "/../whatever"
             ]]);
 
         $this->expectException(Exception::class);
