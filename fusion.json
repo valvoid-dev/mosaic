@@ -2,7 +2,7 @@
     "name": "Mosaic",
     "description": "A PHP template engine.",
     "id": "valvoid/mosaic",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "structure":  {
         "/configs": "extendable",
         "/dependencies": "valvoid.com/valvoid/box/2.0.0||1.0.0",
