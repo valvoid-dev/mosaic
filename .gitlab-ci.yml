@@ -21,6 +21,7 @@ build development package:
     paths:
       - dependencies
       - state
+      - reflex
 
 analyze code:
   stage: test
