@@ -6,6 +6,7 @@
     "structure":  {
         "/configs": "extendable",
         "/dependencies": "valvoid.com/valvoid/box/2.0.0||1.0.0",
+        "/mosaic": "executable",
         "/state": "stateful",
         "/templates": "extendable"
     },
