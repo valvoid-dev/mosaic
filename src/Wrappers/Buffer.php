@@ -27,7 +27,7 @@ namespace Valvoid\Mosaic\Wrappers;
 class Buffer
 {
     /**
-     * Arcticates output buffering.
+     * Activates output buffering.
      *
      * @return bool True on success or false on failure.
      */
