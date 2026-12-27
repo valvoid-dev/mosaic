@@ -5,7 +5,7 @@ with dynamic data to generate website views.
 
 ## Documentation
 
-The separate [documentation repository](https://gitlab.com/valvoid/mosaic/docs) also has the [user-friendly version](https://valvoid.com/registry/packages/136/mosaic-php-template-engine/docs/prologue/mosaic)
+The separate [documentation repository](https://github.com/valvoid-dev/mosaic-docs) also has the [user-friendly version](https://valvoid.com/registry/packages/136/mosaic-php-template-engine/docs/prologue/mosaic)
 and covers the following key features:
 
 - **Decoupled Builds**: Merge config and template files across packages.
